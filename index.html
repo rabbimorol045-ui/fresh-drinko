@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diet Soda | Pure Zero Refreshment</title>
+<meta name="description" content="Experience the crisp, clean taste of Diet Soda. Zero sugar, zero compromise.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;700&family=Galada&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<style>
+:root{--bg-inner:#0b8a78;--bg-mid:#044e3b;--bg-outer:#011411;--pink:#fbcfe8;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.13);--muted:rgba(255,255,255,.72)}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden}body{height:100vh;color:#fff;font-family:Inter,sans-serif;background:radial-gradient(circle at center,var(--bg-inner),var(--bg-mid) 50%,var(--bg-outer));transition:background 1.2s cubic-bezier(.4,0,.2,1);isolation:isolate}body.blue-theme{--bg-inner:#0b4f8a;--bg-mid:#04294e;--bg-outer:#010c14}
+#bubbles-container{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}.bubble-img{position:absolute;pointer-events:none;animation:floatUpImg linear forwards}@keyframes floatUpImg{0%{transform:translate(0,0) rotate(0);opacity:0}10%,90%{opacity:.4}100%{transform:translate(30px,-110vh) rotate(360deg);opacity:0}}
+.header{position:fixed;z-index:200;top:0;left:0;width:100%;padding:2rem 4%;display:flex;align-items:center;justify-content:space-between}.logo{display:flex;align-items:center;gap:.5rem;font:700 1.2rem Galada,cursive}.logo svg{width:32px;height:32px}.nav{display:flex;gap:.5rem;padding:.4rem;border-radius:100px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(20px);box-shadow:0 8px 32px #0002,inset 0 0 0 1px #ffffff1a}.nav-item{font:500 .85rem Manrope,sans-serif;color:var(--muted);text-decoration:none;padding:.5rem 1.2rem;border-radius:100px;transition:.3s}.nav-item:hover,.nav-item.active{background:var(--pink);color:#011d17}.contact-btn,.primary-btn{border:0;color:white;background:#0008;border-radius:100px;cursor:pointer;font-weight:700;transition:.3s}.contact-btn{padding:.9rem 2rem;font-size:.85rem}.contact-btn:hover,.primary-btn:hover{background:#000b;transform:translateY(-2px)}
+.hero{height:100vh;display:flex;align-items:center;justify-content:center;padding:5rem 4% 0;position:relative;z-index:1}.hero-content{height:100%;width:100%;display:flex;justify-content:space-between;align-items:stretch;position:relative}
+.main-title,.side-title{font:400 clamp(5rem,10vw,12rem)/.8 Galada,cursive;white-space:nowrap;color:#fff}.hero-left{position:relative;z-index:100;display:flex;flex-direction:column;height:100%;padding:6rem 0;gap:2rem}.description{color:var(--muted);font-size:1.1rem;line-height:1.6;max-width:400px}.primary-btn{display:flex;align-items:center;gap:1.5rem;padding:.4rem .4rem .4rem 1.5rem}.plus-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pink);color:#011d17;font-size:1.4rem;font-weight:900}.award-badge{display:flex;align-items:center;gap:1rem;margin-top:auto}.award-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:var(--glass);border:1px solid var(--line)}.award-text{display:flex;flex-direction:column}.award-title{font-size:.7rem;letter-spacing:.1em;color:var(--muted)}.award-subtitle{font-size:.85rem;font-weight:600}
+.leaves-container,.berries-container,.berries-container-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:transform .1s ease-out}.leaves-container{z-index:0}.berries-container-bg{z-index:1}.berries-container{z-index:110}.leaf{position:absolute;width:60px;height:60px;filter:drop-shadow(0 5px 15px #0003);--poster-color:transparent}.l1{top:10%;left:15%}.l2{top:40%;left:80%;width:140px;height:140px;opacity:.4}.l3{top:70%;left:75%;width:80px;height:80px}.l4{top:85%;left:20%;width:120px;height:120px;opacity:.3}
+.berry{position:absolute;width:120px;height:120px;--progress-bar-color:transparent;--poster-color:transparent;filter:drop-shadow(0 10px 20px #0005);transition:transform .8s cubic-bezier(.2,.8,.2,1)}.b1{top:25%;left:30%;width:220px;height:220px}.b2{top:60%;left:42%;width:100px;height:100px}.b3{top:30%;left:62%;width:250px;height:250px}.b4{top:15%;left:48%;width:140px;height:140px}.b5{top:75%;left:20%;width:120px;height:120px}.b6{top:45%;left:75%;width:180px;height:180px}.b7{top:15%;left:40%;width:80px;height:80px;opacity:.7}.b8{top:50%;left:55%;width:70px;height:70px;opacity:.6}.b9{top:80%;left:35%;width:75px;height:75px;opacity:.7}
+.hero-center{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;background:radial-gradient(circle,rgba(16,185,129,.1),transparent 70%);animation:fadeIn 1.5s ease-out .3s forwards,float 6s ease-in-out infinite}@keyframes fadeIn{to{opacity:1}}@keyframes float{50%{transform:translateY(-20px)}}.main-product-3d{position:fixed;top:50%;left:50%;width:80vw;height:80vh;transform:translate(-50%,-50%) rotate(25deg);outline:0;--progress-bar-color:transparent;--poster-color:transparent;pointer-events:auto}
+.hero-right{position:relative;z-index:100;width:450px;height:100%;padding:6rem 0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right;pointer-events:none}.product-carousel{display:flex;flex-direction:column;gap:1.5rem;align-items:flex-end;pointer-events:auto}.carousel-cards{display:flex;gap:1rem}.card{width:135px;position:relative;display:flex;flex-direction:column;align-items:center;gap:1.5rem;padding:5rem 1rem 1rem;border:1px solid var(--line);border-radius:28px;background:var(--glass);backdrop-filter:blur(10px);text-align:center;cursor:pointer;transition:all .4s cubic-bezier(.175,.885,.32,1.275)}.card:hover{background:#ffffff1f;border-color:#ffffff66}.card.active{border-color:var(--pink)}.card img{width:140px;height:auto;margin-top:-8rem;filter:drop-shadow(0 20px 35px #0008);transition:transform .5s cubic-bezier(.34,1.56,.64,1);pointer-events:none}.card:hover img{transform:translateY(-30px) rotate(-12deg) scale(1.15)}.card-info{display:flex;flex-direction:column;font-size:.7rem;width:100%;overflow-wrap:anywhere}.card-info span:first-child{font-weight:600}.card-info span:last-child{color:var(--muted)}.carousel-nav{display:flex;gap:1rem}.nav-arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:#fff;cursor:pointer}.nav-arrow:hover{background:#ffffff25}.side-title{align-self:flex-end;text-align:right}
+@media(max-width:1200px){.main-product-3d{width:100vw;height:60vh;top:40%}.main-title,.side-title{font-size:5rem}.hero-right{align-items:center;text-align:center}.side-title{align-self:center;text-align:center}}
+@media(max-width:760px){.header{padding:1.2rem 5%}.nav{display:none}.contact-btn{padding:.7rem 1.1rem}.hero{padding:5rem 5% 1rem}.hero-content{display:grid;grid-template-columns:1fr 1fr}.hero-left{grid-column:1;grid-row:1;padding:4rem 0 1rem;gap:1rem}.main-title{font-size:clamp(4rem,14vw,6rem)}.description{font-size:.78rem;line-height:1.45;max-width:230px}.primary-btn{font-size:.8rem;gap:.8rem;padding-left:1rem}.plus-icon{width:30px;height:30px}.award-badge{gap:.55rem}.award-icon{width:38px;height:38px}.award-title{font-size:.55rem}.award-subtitle{font-size:.65rem}.hero-right{grid-column:2;grid-row:1;width:auto;padding:4rem 0 1rem;align-items:flex-end}.carousel-cards{gap:.5rem}.card{width:88px;padding:3.4rem .5rem .7rem;border-radius:18px;gap:.8rem}.card img{width:90px;margin-top:-6rem}.card-info{font-size:.58rem}.carousel-nav{gap:.5rem}.nav-arrow{width:30px;height:30px}.side-title{font-size:clamp(3rem,10vw,4.3rem);white-space:normal;line-height:.9}.main-product-3d{width:100vw;height:55vh;top:53%}.b1{left:20%;top:32%;width:130px;height:130px}.b2{left:45%;top:67%;width:70px;height:70px}.b3{left:62%;top:35%;width:145px;height:145px}.b4{left:42%;top:18%;width:90px;height:90px}.b5{left:10%;top:72%;width:80px;height:80px}.b6{left:76%;top:52%;width:100px;height:100px}.b7,.b8,.b9{width:55px;height:55px}}
+@media(max-width:420px){.main-title{font-size:3.7rem}.side-title{font-size:2.8rem}.description{max-width:170px;font-size:.7rem}.card{width:78px}.card img{width:78px}}
+</style>
+</head>
+<body>
+<div id="bubbles-container"></div>
+<header class="header">
+ <div class="logo"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Soda</span></div>
+ <nav class="nav"><a href="#" class="nav-item active">Home</a><a href="#" class="nav-item">Ingredients</a><a href="#" class="nav-item">Taste</a><a href="#" class="nav-item">Eco</a><a href="#" class="nav-item">Reviews</a></nav>
+ <button class="contact-btn">Contact Us</button>
+</header>
+<main class="hero"><div class="hero-content">
+ <div class="leaves-container">
+  <model-viewer class="leaf l1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" environment-image="neutral" exposure="1" interaction-prompt="none" camera-orbit="45deg 75deg 105%"></model-viewer>
+  <model-viewer class="leaf l2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" environment-image="neutral" exposure="1" interaction-prompt="none" camera-orbit="-30deg 60deg 105%"></model-viewer>
+  <model-viewer class="leaf l3" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" environment-image="neutral" exposure="1" interaction-prompt="none" camera-orbit="120deg 85deg 105%"></model-viewer>
+  <model-viewer class="leaf l4" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" environment-image="neutral" exposure="1" interaction-prompt="none" camera-orbit="10deg 45deg 105%"></model-viewer>
+ </div>
+ <section class="hero-left"><h1 class="main-title"><span>Pure</span><br>Zero</h1><p class="description">Unleash the crisp taste of zero sugar.<br>Refreshment redefined in every bubble —<br>all in one sleek design.</p><button class="primary-btn">Shop Now <span class="plus-icon">+</span></button><div class="award-badge"><div class="award-icon">✧</div><div class="award-text"><span class="award-title">DESIGN AWARDS</span><span class="award-subtitle">PREMIUM BEVERAGE 2025</span></div></div></section>
+ <div class="berries-container-bg">
+  <model-viewer class="berry b7" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" interaction-prompt="none" camera-orbit="-20deg 110deg 105%"></model-viewer>
+  <model-viewer class="berry b8" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" interaction-prompt="none" camera-orbit="160deg 45deg 105%"></model-viewer>
+  <model-viewer class="berry b9" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" interaction-prompt="none" camera-orbit="45deg 20deg 105%"></model-viewer>
+ </div>
+ <div class="hero-center"><model-viewer id="product-model" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/deit_soda2.glb" alt="Diet Soda 3D Model" camera-controls disable-zoom shadow-intensity="0" environment-image="neutral" exposure="1.5" interaction-prompt="none" camera-orbit="0deg 90deg 380%" field-of-view="30deg" class="main-product-3d"></model-viewer></div>
+ <div class="berries-container">
+  <model-viewer class="berry b1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="45deg 120deg 105%"></model-viewer>
+  <model-viewer class="berry b2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="-120deg 45deg 105%"></model-viewer>
+  <model-viewer class="berry b3" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="200deg 90deg 105%"></model-viewer>
+  <model-viewer class="berry b4" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="10deg 20deg 105%"></model-viewer>
+  <model-viewer class="berry b5" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="-45deg 160deg 105%"></model-viewer>
+  <model-viewer class="berry b6" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="80deg 75deg 105%"></model-viewer>
+ </div>
+ <section class="hero-right"><div class="product-carousel"><div class="carousel-cards">
+  <div class="card active" data-flavor="classic" role="button" tabindex="0"><img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Green%20Soda.png" alt="Diet Classic"><div class="card-info"><span>Diet Classic</span><span>$2.99</span></div></div>
+  <div class="card" data-flavor="blue" role="button" tabindex="0"><img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Blue%20Soda.png" alt="Zero Lime" style="filter:brightness(.7)"><div class="card-info"><span>Zero Lime</span><span>$2.99</span></div></div>
+ </div><div class="carousel-nav"><button class="nav-arrow" aria-label="Previous flavor">←</button><button class="nav-arrow" aria-label="Next flavor">→</button></div></div><h2 class="side-title"><span>Refreshingly</span><br>Clean</h2></section>
+</div></main>
+<svg style="position:absolute;width:0;height:0;opacity:0;pointer-events:none"><filter id="frosted"><feTurbulence type="fractalNoise" baseFrequency=".0125" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="80" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div hidden><model-viewer src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb"></model-viewer><model-viewer src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb"></model-viewer></div>
+<script>
+const BASE='https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/';
+const A={cherry:BASE+'cherry.glb',blueberry:BASE+'blueberry.glb',blue:BASE+'blue%20base%20color.jpg',green:BASE+'green%20base%20color.jpg',bubble:BASE+'bubble.png'};
+const modelViewer=document.querySelector('#product-model'),berriesFG=document.querySelector('.berries-container'),berriesBG=document.querySelector('.berries-container-bg'),leavesBG=document.querySelector('.leaves-container'),allBerries=document.querySelectorAll('.berry'),cards=document.querySelectorAll('.card');
+let isSwitching=false,switchSpin=0,blueTexture=null,greenTexture=null;
+modelViewer.addEventListener('load',async()=>{try{blueTexture=await modelViewer.createTexture(A.blue);greenTexture=await modelViewer.createTexture(A.green);const mat=modelViewer.model?.materials?.[0];if(mat?.pbrMetallicRoughness?.baseColorTexture){mat.pbrMetallicRoughness.baseColorTexture.setTexture(blueTexture);await new Promise(requestAnimationFrame);mat.pbrMetallicRoughness.baseColorTexture.setTexture(greenTexture)}}catch(e){console.warn('Texture preload unavailable:',e)}});
+function choose(card){if(isSwitching)return;cards.forEach(c=>c.classList.toggle('active',c===card));switchFlavor(card.dataset.flavor)}
+cards.forEach(c=>{c.addEventListener('click',()=>choose(c));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(c)}})});
+document.querySelectorAll('.nav-arrow').forEach(b=>b.addEventListener('click',()=>choose(document.querySelector('.card:not(.active)'))));
+async function switchFlavor(flavor){
+ if(isSwitching)return;isSwitching=true;const body=document.body,berries=document.querySelectorAll('.berry'),center=document.querySelector('.hero-center');
+ const colors=flavor==='blue'?{inner:'#0b4f8a',mid:'#04294e',outer:'#010c14'}:{inner:'#0b8a78',mid:'#044e3b',outer:'#011411'};
+ gsap.to(body,{'--bg-inner':colors.inner,'--bg-mid':colors.mid,'--bg-outer':colors.outer,duration:1.5,ease:'power2.inOut'});
+ const spin={val:0,blur:0};
+ gsap.to(spin,{val:360,blur:15,duration:.6,ease:'power2.in',onUpdate:()=>{switchSpin=spin.val;modelViewer.style.filter=`blur(${spin.blur}px)`},onComplete:()=>{
+  if(flavor==='blue'){body.classList.add('blue-theme');if(modelViewer.model&&blueTexture)modelViewer.model.materials.forEach(m=>m.pbrMetallicRoughness.baseColorTexture?.setTexture(blueTexture))}
+  else{body.classList.remove('blue-theme');if(modelViewer.model&&greenTexture)modelViewer.model.materials.forEach(m=>m.pbrMetallicRoughness.baseColorTexture?.setTexture(greenTexture))}
+  gsap.to(spin,{val:720,blur:0,duration:1.5,ease:'back.out(.7)',onUpdate:()=>{switchSpin=spin.val;modelViewer.style.filter=`blur(${spin.blur}px)`},onComplete:()=>{switchSpin=0;modelViewer.style.filter='none'}});
+ }});
+ let done=0;
+ berries.forEach(berry=>{
+  const r=berry.getBoundingClientRect(),cx=innerWidth/2-r.left-r.width/2,cy=innerHeight/2-r.top-r.height/2;
+  const angle=+berry.dataset.angle||0,bx=+berry.dataset.baseX||0,by=+berry.dataset.baseY||0,nx=(Math.random()-.5)*200,ny=(Math.random()-.5)*200;
+  gsap.set(berry,{rotation:angle,x:bx,y:by});
+  gsap.timeline().to(berry,{x:cx,y:cy,rotation:angle+45,scale:.1,opacity:0,duration:.5,ease:'power2.in',onComplete:()=>{berry.src=flavor==='blue'?A.blueberry:A.cherry;center.style.zIndex=50}})
+   .to(berry,{duration:.3}).to(berry,{x:nx,y:ny,rotation:angle+90,scale:1,opacity:1,duration:.9,ease:'back.out(1.5)',onComplete:()=>{berry.dataset.angle=angle+90;berry.dataset.baseX=nx;berry.dataset.baseY=ny;berry.dataset.rx=0;berry.dataset.ry=0;if(++done===berries.length)isSwitching=false}});
+ });
+}
+allBerries.forEach(b=>{b.dataset.rx=0;b.dataset.ry=0;b.dataset.angle=Math.random()*360;b.dataset.baseX=0;b.dataset.baseY=0});
+let mouse={x:0,y:0,px:innerWidth/2,py:innerHeight/2},current={x:0,y:0};
+addEventListener('mousemove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5;mouse.px=e.clientX;mouse.py=e.clientY});
+function animate(){const t=Date.now()*.001;current.x+=(mouse.x-current.x)*.05;current.y+=(mouse.y-current.y)*.05;
+ modelViewer.cameraOrbit=`${current.x*40+switchSpin}deg ${90+current.y*20}deg 380%`;
+ berriesFG.style.transform=`translate(${current.x*60}px,${current.y*60}px)`;berriesBG.style.transform=`translate(${current.x*-30}px,${current.y*-30}px)`;leavesBG.style.transform=`translate(${current.x*-15}px,${current.y*-15}px)`;
+ if(!isSwitching)allBerries.forEach((b,i)=>{const r=b.getBoundingClientRect(),dx=mouse.px-(r.left+r.width/2),dy=mouse.py-(r.top+r.height/2),d=Math.hypot(dx,dy);let tx=0,ty=0,speed=1;if(d<400&&d>0){const f=(400-d)/400;tx=dx/d*f*-80;ty=dy/d*f*-80;speed=1+f*5}
+ let rx=+b.dataset.rx||0,ry=+b.dataset.ry||0,a=+b.dataset.angle||0,bx=+b.dataset.baseX||0,by=+b.dataset.baseY||0;rx+=(tx-rx)*.1;ry+=(ty-ry)*.1;a+=.2*speed;b.dataset.rx=rx;b.dataset.ry=ry;b.dataset.angle=a;
+ const dur=[5,7,6,8,5.5,6.5,9,11,10][i%9],phase=(t+i*.7)*Math.PI*2/dur;b.style.transform=`translate(${rx+bx}px,${ry+by+Math.sin(phase)*15}px) rotate(${a+Math.cos(phase)*6}deg)`});
+ document.querySelectorAll('.leaf').forEach((l,i)=>{const p=(t+i*1.2)*Math.PI*2/(10+i*2);l.style.transform=`translate(${Math.cos(p*.5)*15}px,${Math.sin(p)*20}px) rotate(${Math.sin(p*.3)*15}deg)`});requestAnimationFrame(animate)}
+animate();
+const bubbleBox=document.querySelector('#bubbles-container');function createBubble(){const b=document.createElement('img');b.src=A.bubble;b.className='bubble-img';const duration=Math.random()*6+4;b.style.width=(Math.random()*20+10)+'px';b.style.left=Math.random()*100+'%';b.style.bottom='-50px';b.style.opacity=Math.random()*.4+.2;b.style.animationDuration=duration+'s';bubbleBox.appendChild(b);setTimeout(()=>b.remove(),duration*1000)}setInterval(createBubble,400);
+document.querySelectorAll('.nav-item').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n===a))}));
+document.querySelector('.contact-btn').addEventListener('click',()=>location.href='mailto:hello@dietsoda.example');
+document.querySelector('.primary-btn').addEventListener('click',()=>choose(document.querySelector('.card.active')));
+</script>
+</body></html>
